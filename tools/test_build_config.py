@@ -26,7 +26,7 @@ class BuildConfigTest(unittest.TestCase):
                 for device in self.config["device"]
                 for firmware in device["firmware"]
             ),
-            56,
+            112,
         )
 
     def test_device_names_are_unique(self):
@@ -36,8 +36,9 @@ class BuildConfigTest(unittest.TestCase):
     def test_firmware_versions_are_wrapped_with_archive_and_notes(self):
         device = self.config["device"][0]
         firmware = next(f for f in device["firmware"] if f["role"] == "repeater")
+        self.assertIn("v1.19 · BL+TS", firmware["version"])
         self.assertIn("v1.18 · BL+PS+TS", firmware["version"])
-        version = firmware["version"]["v1.18 · BL+PS+TS"]
+        version = firmware["version"]["v1.19 · BL+TS"]
         self.assertTrue(version["archive"].endswith(".zip"))
         self.assertTrue(version["notes"])
         self.assertTrue(version["files"])
@@ -46,8 +47,8 @@ class BuildConfigTest(unittest.TestCase):
         device = next(d for d in self.config["device"] if d["name"] == "Heltec v3")
         repeater = next(f for f in device["firmware"] if f["role"] == "repeater")
         observer = next(f for f in device["firmware"] if f["role"] == "observer")
-        self.assertEqual(list(repeater["version"]), ["v1.18 · BL+PS+TS"])
-        self.assertEqual(list(observer["version"]), ["v1.18"])
+        self.assertEqual(list(repeater["version"]), ["v1.19 · BL+TS", "v1.18 · BL+PS+TS"])
+        self.assertEqual(list(observer["version"]), ["v1.19", "v1.18"])
 
     def test_mtl2_has_screen_variants(self):
         device = next(d for d in self.config["device"] if d["name"] == "MTL-2")
@@ -56,12 +57,12 @@ class BuildConfigTest(unittest.TestCase):
             ["mtl2sh1106-433", "mtl2sh1106-868", "mtl2ssd1306-433", "mtl2ssd1306-868"],
         )
         self.assertEqual(len(device["firmware"]), 8)
-        archives = {f["version"]["v1.18 · BL+PS+TS"]["archive"] for f in device["firmware"] if "repeater" in f["role"]}
+        archives = {f["version"]["v1.19 · BL+TS"]["archive"] for f in device["firmware"] if "repeater" in f["role"]}
         self.assertEqual(archives, {
-            "mtl_2_sx1262_sh1106_repeater-v1.18-bl-ps-ts.zip",
-            "mtl_2_sx1262_ssd1306_repeater-v1.18-bl-ps-ts.zip",
-            "mtl_2_sx1268_sh1106_repeater-v1.18-bl-ps-ts.zip",
-            "mtl_2_sx1268_ssd1306_repeater-v1.18-bl-ps-ts.zip",
+            "mtl_2_sx1262_sh1106_repeater-v1.19-bl-ts.zip",
+            "mtl_2_sx1262_ssd1306_repeater-v1.19-bl-ts.zip",
+            "mtl_2_sx1268_sh1106_repeater-v1.19-bl-ts.zip",
+            "mtl_2_sx1268_ssd1306_repeater-v1.19-bl-ts.zip",
         })
 
     def test_generic_esp32s3_zero_has_two_band_repeaters(self):
@@ -71,12 +72,12 @@ class BuildConfigTest(unittest.TestCase):
             [f["role"] for f in device["firmware"]],
             ["s3zero_868_repeater", "s3zero_433_repeater"],
         )
-        archives = [f["version"]["v1.18 · BL+PS+TS"]["archive"] for f in device["firmware"]]
+        archives = [f["version"]["v1.19 · BL+TS"]["archive"] for f in device["firmware"]]
         self.assertEqual(
             archives,
             [
-                "generic_esp32s3_zero_sx1262_repeater-v1.18-bl-ps-ts.zip",
-                "generic_esp32s3_zero_sx1268_repeater-v1.18-bl-ps-ts.zip",
+                "generic_esp32s3_zero_sx1262_repeater-v1.19-bl-ts.zip",
+                "generic_esp32s3_zero_sx1268_repeater-v1.19-bl-ts.zip",
             ],
         )
 
@@ -85,12 +86,12 @@ class BuildConfigTest(unittest.TestCase):
         tbeam = next(f for f in by_name["LilyGo T-Beam SX1262"]["firmware"] if f["role"] == "repeater")
         self.assertNotIn("v1.16 · PR2343", tbeam["version"])
         promicro = next(f for f in by_name["ProMicro nRF52 (fakeTec)"]["firmware"] if f["role"] == "repeater")
-        self.assertEqual(list(promicro["version"]), ["v1.18 · BL+PS+TS"])
+        self.assertEqual(list(promicro["version"]), ["v1.19 · BL+TS", "v1.18 · BL+PS+TS"])
 
     def test_file_set_patterns_match_old_and_new_esp32_update_names(self):
         device = self.config["device"][0]
         firmware = next(f for f in device["firmware"] if f["role"] == "repeater")
-        files = firmware["version"]["v1.18 · BL+PS+TS"]["files"]
+        files = firmware["version"]["v1.19 · BL+TS"]["files"]
         wipe = next(f for f in files if f["type"] == "flash-wipe")
         update = next(f for f in files if f["type"] == "flash-update")
 
@@ -107,7 +108,8 @@ class BuildConfigTest(unittest.TestCase):
             ["companionBle", "repeater", "observer"],
         )
         companion = heltec["firmware"][0]
-        self.assertEqual(list(companion["version"]), ["v1.18 · PS"])
+        self.assertEqual(list(companion["version"]), ["v1.19", "v1.18 · PS"])
+        self.assertTrue(companion["version"]["v1.19"]["archive"].endswith("-v1.19.zip"))
         self.assertTrue(companion["version"]["v1.18 · PS"]["archive"].endswith("-v1.18-ps.zip"))
 
         mtl1 = by_name["MTL-1"]
@@ -128,15 +130,15 @@ class BuildConfigTest(unittest.TestCase):
     def test_vision_master_devices_are_companion_only(self):
         by_name = {d["name"]: d for d in self.config["device"]}
         expected = {
-            "Heltec Vision Master E213": "heltec_e213_companion_radio_ble-v1.18-ps.zip",
-            "Heltec Vision Master E290": "heltec_e290_companion_ble-v1.18-ps.zip",
+            "Heltec Vision Master E213": "heltec_e213_companion_radio_ble-v1.19.zip",
+            "Heltec Vision Master E290": "heltec_e290_companion_ble-v1.19.zip",
         }
         for name, archive in expected.items():
             device = by_name[name]
             self.assertEqual(device["type"], "esp32")
             self.assertEqual(device["maker"], "heltec")
             self.assertEqual([f["role"] for f in device["firmware"]], ["companionBle"])
-            version = device["firmware"][0]["version"]["v1.18 · PS"]
+            version = device["firmware"][0]["version"]["v1.19"]
             self.assertEqual(version["archive"], archive)
 
     def test_archive_token_handles_companion_ble_without_radio(self):
@@ -154,13 +156,36 @@ class BuildConfigTest(unittest.TestCase):
 
         def companion_notes(name):
             firmware = next(f for f in by_name[name]["firmware"] if "companion" in f["role"].lower())
-            return firmware["version"]["v1.18 · PS"]["notes"]
+            return firmware["version"]["v1.19"]["notes"]
 
         for name in ("Heltec v3", "Heltec Vision Master E213", "Heltec Vision Master E290"):
             self.assertIn("кириллиц", companion_notes(name), name)
 
         for name in ("RAK WisMesh Tag", "Seeed Studio SenseCAP T1000-E", "Seeed Studio Xiao nRF52 WIO"):
             self.assertNotIn("кириллиц", companion_notes(name), name)
+
+    def test_powersaving_is_mentioned_only_in_v118(self):
+        for device in self.config["device"]:
+            for firmware in device["firmware"]:
+                kind = firmware["role"].lower()
+                for label, version in firmware["version"].items():
+                    if label.startswith("v1.19"):
+                        self.assertNotIn("энергосбереж", version["notes"], device["name"])
+                        self.assertNotIn("powersave", version["notes"], device["name"])
+                    elif label.startswith("v1.18") and "observer" not in kind:
+                        self.assertIn("энергосбереж", version["notes"], device["name"])
+
+    def test_observer_notes_name_the_eastmesh_fork(self):
+        observers = [
+            version
+            for device in self.config["device"]
+            for firmware in device["firmware"]
+            if "observer" in firmware["role"].lower()
+            for version in firmware["version"].values()
+        ]
+        self.assertTrue(observers)
+        for version in observers:
+            self.assertIn("форк EastMesh/MeshCoreTel", version["notes"])
 
     def test_mtl_frequency_blocks(self):
         by_name = {device["name"]: device for device in self.config["device"]}

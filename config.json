@@ -210,6 +210,22 @@
           "class": "spb",
           "role": "companionBle",
           "version": {
+            "v1.19": {
+              "archive": "heltec_v3_companion_radio_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон, поддержка кириллицы на экране. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18 · PS": {
               "archive": "heltec_v3_companion_radio_ble-v1.18-ps.zip",
               "notes": "Bluetooth-компаньон с энергосбережением (powersave), поддержка кириллицы на экране. Собрано из MeshCore 1.18.",
@@ -232,6 +248,22 @@
           "class": "spb",
           "role": "repeater",
           "version": {
+            "v1.19 · BL+TS": {
+              "archive": "heltec_v3_repeater-v1.19-bl-ts.zip",
+              "notes": "Blacklist каналов и префиксов (#2343), синхронизация времени. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18 · BL+PS+TS": {
               "archive": "heltec_v3_repeater-v1.18-bl-ps-ts.zip",
               "notes": "Blacklist каналов и префиксов (#2343), энергосбережение, синхронизация времени. Собрано из MeshCore 1.18.",
@@ -254,9 +286,25 @@
           "class": "spb",
           "role": "observer",
           "version": {
+            "v1.19": {
+              "archive": "heltec_v3_repeater_mqtt-v1.19.zip",
+              "notes": "Репитер-наблюдатель с веб-панелью и сбором статистики в CoreScope СПб. Собрано из MeshCore 1.19 (форк EastMesh/MeshCoreTel).",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18": {
               "archive": "heltec_v3_repeater_mqtt-v1.18.zip",
-              "notes": "Репитер-наблюдатель с веб-панелью и сбором статистики в CoreScope СПб. Собрано из MeshCore 1.18 (форк MeshCoreTel).",
+              "notes": "Репитер-наблюдатель с веб-панелью и сбором статистики в CoreScope СПб. Собрано из MeshCore 1.18 (форк EastMesh/MeshCoreTel).",
               "files": [
                 {
                   "type": "flash-wipe",
@@ -286,6 +334,22 @@
           "class": "spb",
           "role": "companionBle",
           "version": {
+            "v1.19": {
+              "archive": "heltec_v4_companion_radio_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон, поддержка кириллицы на экране. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18 · PS": {
               "archive": "heltec_v4_companion_radio_ble-v1.18-ps.zip",
               "notes": "Bluetooth-компаньон с энергосбережением (powersave), поддержка кириллицы на экране. Собрано из MeshCore 1.18.",
@@ -308,6 +372,22 @@
           "class": "spb",
           "role": "repeater",
           "version": {
+            "v1.19 · BL+TS": {
+              "archive": "heltec_v4_repeater-v1.19-bl-ts.zip",
+              "notes": "Blacklist каналов и префиксов (#2343), синхронизация времени. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18 · BL+PS+TS": {
               "archive": "heltec_v4_repeater-v1.18-bl-ps-ts.zip",
               "notes": "Blacklist каналов и префиксов (#2343), энергосбережение, синхронизация времени. Собрано из MeshCore 1.18.",
@@ -330,9 +410,25 @@
           "class": "spb",
           "role": "observer",
           "version": {
+            "v1.19": {
+              "archive": "heltec_v4_repeater_mqtt-v1.19.zip",
+              "notes": "Репитер-наблюдатель с веб-панелью и сбором статистики в CoreScope СПб. Собрано из MeshCore 1.19 (форк EastMesh/MeshCoreTel).",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18": {
               "archive": "heltec_v4_repeater_mqtt-v1.18.zip",
-              "notes": "Репитер-наблюдатель с веб-панелью и сбором статистики в CoreScope СПб. Собрано из MeshCore 1.18 (форк MeshCoreTel).",
+              "notes": "Репитер-наблюдатель с веб-панелью и сбором статистики в CoreScope СПб. Собрано из MeshCore 1.18 (форк EastMesh/MeshCoreTel).",
               "files": [
                 {
                   "type": "flash-wipe",
@@ -352,6 +448,22 @@
           "class": "bridge",
           "role": "bridgeRepeater",
           "version": {
+            "v1.19 · BL+TS": {
+              "archive": "heltec_v4_repeater_bridge_espnow-v1.19-bl-ts.zip",
+              "notes": "Мост ESPNow. Blacklist каналов и префиксов (#2343), синхронизация времени. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18 · BL+PS+TS": {
               "archive": "heltec_v4_repeater_bridge_espnow-v1.18-bl-ps-ts.zip",
               "notes": "Мост ESPNow. Blacklist каналов и префиксов (#2343), энергосбережение, синхронизация времени. Собрано из MeshCore 1.18.",
@@ -374,9 +486,25 @@
           "class": "bridge",
           "role": "bridgeObserver",
           "version": {
+            "v1.19": {
+              "archive": "heltec_v4_repeater_bridge_espnow_mqtt-v1.19.zip",
+              "notes": "Мост ESPNow, Репитер-наблюдатель с веб-панелью и сбором статистики в CoreScope СПб. Собрано из MeshCore 1.19 (форк EastMesh/MeshCoreTel).",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18": {
               "archive": "heltec_v4_repeater_bridge_espnow_mqtt-v1.18.zip",
-              "notes": "Мост ESPNow, Репитер-наблюдатель с веб-панелью и сбором статистики в CoreScope СПб. Собрано из MeshCore 1.18 (форк MeshCoreTel).",
+              "notes": "Мост ESPNow, Репитер-наблюдатель с веб-панелью и сбором статистики в CoreScope СПб. Собрано из MeshCore 1.18 (форк EastMesh/MeshCoreTel).",
               "files": [
                 {
                   "type": "flash-wipe",
@@ -406,6 +534,22 @@
           "class": "spb",
           "role": "companionBle",
           "version": {
+            "v1.19": {
+              "archive": "heltec_e213_companion_radio_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон, поддержка кириллицы на экране. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18 · PS": {
               "archive": "heltec_e213_companion_radio_ble-v1.18-ps.zip",
               "notes": "Bluetooth-компаньон с энергосбережением (powersave), поддержка кириллицы на экране. Собрано из MeshCore 1.18.",
@@ -438,6 +582,22 @@
           "class": "spb",
           "role": "companionBle",
           "version": {
+            "v1.19": {
+              "archive": "heltec_e290_companion_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон, поддержка кириллицы на экране. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18 · PS": {
               "archive": "heltec_e290_companion_ble-v1.18-ps.zip",
               "notes": "Bluetooth-компаньон с энергосбережением (powersave), поддержка кириллицы на экране. Собрано из MeshCore 1.18.",
@@ -470,6 +630,22 @@
           "class": "spb",
           "role": "companionBle",
           "version": {
+            "v1.19": {
+              "archive": "tbeam_sx1262_companion_radio_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон, поддержка кириллицы на экране. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18 · PS": {
               "archive": "tbeam_sx1262_companion_radio_ble-v1.18-ps.zip",
               "notes": "Bluetooth-компаньон с энергосбережением (powersave), поддержка кириллицы на экране. Собрано из MeshCore 1.18.",
@@ -492,6 +668,22 @@
           "class": "spb",
           "role": "repeater",
           "version": {
+            "v1.19 · BL+TS": {
+              "archive": "tbeam_sx1262_repeater-v1.19-bl-ts.zip",
+              "notes": "Blacklist каналов и префиксов (#2343), синхронизация времени. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18 · BL+PS+TS": {
               "archive": "tbeam_sx1262_repeater-v1.18-bl-ps-ts.zip",
               "notes": "Blacklist каналов и префиксов (#2343), энергосбережение, синхронизация времени. Собрано из MeshCore 1.18.",
@@ -524,6 +716,22 @@
           "class": "spb",
           "role": "companionBle",
           "version": {
+            "v1.19": {
+              "archive": "tbeam_sx1276_companion_radio_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон, поддержка кириллицы на экране. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18 · PS": {
               "archive": "tbeam_sx1276_companion_radio_ble-v1.18-ps.zip",
               "notes": "Bluetooth-компаньон с энергосбережением (powersave), поддержка кириллицы на экране. Собрано из MeshCore 1.18.",
@@ -546,6 +754,22 @@
           "class": "spb",
           "role": "repeater",
           "version": {
+            "v1.19 · BL+TS": {
+              "archive": "tbeam_sx1276_repeater-v1.19-bl-ts.zip",
+              "notes": "Blacklist каналов и префиксов (#2343), синхронизация времени. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18 · BL+PS+TS": {
               "archive": "tbeam_sx1276_repeater-v1.18-bl-ps-ts.zip",
               "notes": "Blacklist каналов и префиксов (#2343), энергосбережение, синхронизация времени. Собрано из MeshCore 1.18.",
@@ -578,6 +802,22 @@
           "class": "spb",
           "role": "companionBle",
           "version": {
+            "v1.19": {
+              "archive": "heltec_t096_companion_radio_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон, поддержка кириллицы на экране. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash",
+                  "match": "\\.zip$",
+                  "title": "OTA-пакет для DFU"
+                },
+                {
+                  "type": "download",
+                  "match": "\\.uf2$",
+                  "title": "UF2 для ручного DFU"
+                }
+              ]
+            },
             "v1.18 · PS": {
               "archive": "heltec_t096_companion_radio_ble-v1.18-ps.zip",
               "notes": "Bluetooth-компаньон с энергосбережением (powersave), поддержка кириллицы на экране. Собрано из MeshCore 1.18.",
@@ -600,6 +840,22 @@
           "class": "spb",
           "role": "repeater",
           "version": {
+            "v1.19 · BL+TS": {
+              "archive": "heltec_t096_repeater-v1.19-bl-ts.zip",
+              "notes": "Blacklist каналов и префиксов (#2343), синхронизация времени. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash",
+                  "match": "\\.zip$",
+                  "title": "OTA-пакет для DFU"
+                },
+                {
+                  "type": "download",
+                  "match": "\\.uf2$",
+                  "title": "UF2 для ручного DFU"
+                }
+              ]
+            },
             "v1.18 · BL+PS+TS": {
               "archive": "heltec_t096_repeater-v1.18-bl-ps-ts.zip",
               "notes": "Blacklist каналов и префиксов (#2343), энергосбережение, синхронизация времени. Собрано из MeshCore 1.18.",
@@ -632,6 +888,22 @@
           "class": "spb",
           "role": "companionBle",
           "version": {
+            "v1.19": {
+              "archive": "heltec_t114_companion_radio_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон, поддержка кириллицы на экране. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash",
+                  "match": "\\.zip$",
+                  "title": "OTA-пакет для DFU"
+                },
+                {
+                  "type": "download",
+                  "match": "\\.uf2$",
+                  "title": "UF2 для ручного DFU"
+                }
+              ]
+            },
             "v1.18 · PS": {
               "archive": "heltec_t114_companion_radio_ble-v1.18-ps.zip",
               "notes": "Bluetooth-компаньон с энергосбережением (powersave), поддержка кириллицы на экране. Собрано из MeshCore 1.18.",
@@ -654,6 +926,22 @@
           "class": "spb",
           "role": "repeater",
           "version": {
+            "v1.19 · BL+TS": {
+              "archive": "heltec_t114_repeater-v1.19-bl-ts.zip",
+              "notes": "Blacklist каналов и префиксов (#2343), синхронизация времени. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash",
+                  "match": "\\.zip$",
+                  "title": "OTA-пакет для DFU"
+                },
+                {
+                  "type": "download",
+                  "match": "\\.uf2$",
+                  "title": "UF2 для ручного DFU"
+                }
+              ]
+            },
             "v1.18 · BL+PS+TS": {
               "archive": "heltec_t114_repeater-v1.18-bl-ps-ts.zip",
               "notes": "Blacklist каналов и префиксов (#2343), энергосбережение, синхронизация времени. Собрано из MeshCore 1.18.",
@@ -686,6 +974,22 @@
           "class": "spb",
           "role": "companionBle",
           "version": {
+            "v1.19": {
+              "archive": "gat562_30s_mesh_kit_companion_radio_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон, поддержка кириллицы на экране. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash",
+                  "match": "\\.zip$",
+                  "title": "OTA-пакет для DFU"
+                },
+                {
+                  "type": "download",
+                  "match": "\\.uf2$",
+                  "title": "UF2 для ручного DFU"
+                }
+              ]
+            },
             "v1.18 · PS": {
               "archive": "gat562_30s_mesh_kit_companion_radio_ble-v1.18-ps.zip",
               "notes": "Bluetooth-компаньон с энергосбережением (powersave), поддержка кириллицы на экране. Собрано из MeshCore 1.18.",
@@ -708,6 +1012,22 @@
           "class": "spb",
           "role": "repeater",
           "version": {
+            "v1.19 · BL+TS": {
+              "archive": "gat562_30s_mesh_kit_repeater-v1.19-bl-ts.zip",
+              "notes": "Blacklist каналов и префиксов (#2343), синхронизация времени. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash",
+                  "match": "\\.zip$",
+                  "title": "OTA-пакет для DFU"
+                },
+                {
+                  "type": "download",
+                  "match": "\\.uf2$",
+                  "title": "UF2 для ручного DFU"
+                }
+              ]
+            },
             "v1.18 · BL+PS+TS": {
               "archive": "gat562_30s_mesh_kit_repeater-v1.18-bl-ps-ts.zip",
               "notes": "Blacklist каналов и префиксов (#2343), энергосбережение, синхронизация времени. Собрано из MeshCore 1.18.",
@@ -740,6 +1060,22 @@
           "class": "s3zero-868",
           "role": "s3zero_868_repeater",
           "version": {
+            "v1.19 · BL+TS": {
+              "archive": "generic_esp32s3_zero_sx1262_repeater-v1.19-bl-ts.zip",
+              "notes": "Blacklist каналов и префиксов (#2343), синхронизация времени. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18 · BL+PS+TS": {
               "archive": "generic_esp32s3_zero_sx1262_repeater-v1.18-bl-ps-ts.zip",
               "notes": "Blacklist каналов и префиксов (#2343), энергосбережение, синхронизация времени. Собрано из MeshCore 1.18.",
@@ -762,6 +1098,22 @@
           "class": "s3zero-433",
           "role": "s3zero_433_repeater",
           "version": {
+            "v1.19 · BL+TS": {
+              "archive": "generic_esp32s3_zero_sx1268_repeater-v1.19-bl-ts.zip",
+              "notes": "Blacklist каналов и префиксов (#2343), синхронизация времени. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18 · BL+PS+TS": {
               "archive": "generic_esp32s3_zero_sx1268_repeater-v1.18-bl-ps-ts.zip",
               "notes": "Blacklist каналов и префиксов (#2343), энергосбережение, синхронизация времени. Собрано из MeshCore 1.18.",
@@ -794,6 +1146,22 @@
           "class": "spb",
           "role": "companionBle",
           "version": {
+            "v1.19": {
+              "archive": "promicro_companion_radio_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон, поддержка кириллицы на экране. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash",
+                  "match": "\\.zip$",
+                  "title": "OTA-пакет для DFU"
+                },
+                {
+                  "type": "download",
+                  "match": "\\.uf2$",
+                  "title": "UF2 для ручного DFU"
+                }
+              ]
+            },
             "v1.18 · PS": {
               "archive": "promicro_companion_radio_ble-v1.18-ps.zip",
               "notes": "Bluetooth-компаньон с энергосбережением (powersave), поддержка кириллицы на экране. Собрано из MeshCore 1.18.",
@@ -816,6 +1184,22 @@
           "class": "spb",
           "role": "repeater",
           "version": {
+            "v1.19 · BL+TS": {
+              "archive": "promicro_repeater-v1.19-bl-ts.zip",
+              "notes": "Blacklist каналов и префиксов (#2343), синхронизация времени. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash",
+                  "match": "\\.zip$",
+                  "title": "OTA-пакет для DFU"
+                },
+                {
+                  "type": "download",
+                  "match": "\\.uf2$",
+                  "title": "UF2 для ручного DFU"
+                }
+              ]
+            },
             "v1.18 · BL+PS+TS": {
               "archive": "promicro_repeater-v1.18-bl-ps-ts.zip",
               "notes": "Blacklist каналов и префиксов (#2343), энергосбережение, синхронизация времени. Собрано из MeshCore 1.18.",
@@ -848,6 +1232,22 @@
           "class": "mtl1-868",
           "role": "mtl1_868_companion",
           "version": {
+            "v1.19": {
+              "archive": "mtl_1_companion_radio_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон, поддержка кириллицы на экране. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18 · PS": {
               "archive": "mtl_1_companion_radio_ble-v1.18-ps.zip",
               "notes": "Bluetooth-компаньон с энергосбережением (powersave), поддержка кириллицы на экране. Собрано из MeshCore 1.18.",
@@ -870,6 +1270,22 @@
           "class": "mtl1-868",
           "role": "mtl1_868_repeater",
           "version": {
+            "v1.19 · BL+TS": {
+              "archive": "mtl_1_repeater-v1.19-bl-ts.zip",
+              "notes": "Blacklist каналов и префиксов (#2343), синхронизация времени. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18 · BL+PS+TS": {
               "archive": "mtl_1_repeater-v1.18-bl-ps-ts.zip",
               "notes": "Blacklist каналов и префиксов (#2343), энергосбережение, синхронизация времени. Собрано из MeshCore 1.18.",
@@ -892,9 +1308,25 @@
           "class": "mtl1-868",
           "role": "mtl1_868_observer",
           "version": {
+            "v1.19": {
+              "archive": "mtl_1_repeater_mqtt-v1.19.zip",
+              "notes": "Репитер-наблюдатель с веб-панелью и сбором статистики в CoreScope СПб. Собрано из MeshCore 1.19 (форк EastMesh/MeshCoreTel).",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18": {
               "archive": "mtl_1_repeater_mqtt-v1.18.zip",
-              "notes": "Репитер-наблюдатель с веб-панелью и сбором статистики в CoreScope СПб. Собрано из MeshCore 1.18 (форк MeshCoreTel).",
+              "notes": "Репитер-наблюдатель с веб-панелью и сбором статистики в CoreScope СПб. Собрано из MeshCore 1.18 (форк EastMesh/MeshCoreTel).",
               "files": [
                 {
                   "type": "flash-wipe",
@@ -914,6 +1346,22 @@
           "class": "mtl1-433",
           "role": "mtl1_433_companion",
           "version": {
+            "v1.19": {
+              "archive": "mtl_1_sx1268_companion_radio_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон, поддержка кириллицы на экране. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18 · PS": {
               "archive": "mtl_1_sx1268_companion_radio_ble-v1.18-ps.zip",
               "notes": "Bluetooth-компаньон с энергосбережением (powersave), поддержка кириллицы на экране. Собрано из MeshCore 1.18.",
@@ -936,6 +1384,22 @@
           "class": "mtl1-433",
           "role": "mtl1_433_repeater",
           "version": {
+            "v1.19 · BL+TS": {
+              "archive": "mtl_1_sx1268_repeater-v1.19-bl-ts.zip",
+              "notes": "Blacklist каналов и префиксов (#2343), синхронизация времени. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18 · BL+PS+TS": {
               "archive": "mtl_1_sx1268_repeater-v1.18-bl-ps-ts.zip",
               "notes": "Blacklist каналов и префиксов (#2343), энергосбережение, синхронизация времени. Собрано из MeshCore 1.18.",
@@ -958,9 +1422,25 @@
           "class": "mtl1-433",
           "role": "mtl1_433_observer",
           "version": {
+            "v1.19": {
+              "archive": "mtl_1_sx1268_repeater_mqtt-v1.19.zip",
+              "notes": "Репитер-наблюдатель с веб-панелью и сбором статистики в CoreScope СПб. Собрано из MeshCore 1.19 (форк EastMesh/MeshCoreTel).",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18": {
               "archive": "mtl_1_sx1268_repeater_mqtt-v1.18.zip",
-              "notes": "Репитер-наблюдатель с веб-панелью и сбором статистики в CoreScope СПб. Собрано из MeshCore 1.18 (форк MeshCoreTel).",
+              "notes": "Репитер-наблюдатель с веб-панелью и сбором статистики в CoreScope СПб. Собрано из MeshCore 1.18 (форк EastMesh/MeshCoreTel).",
               "files": [
                 {
                   "type": "flash-wipe",
@@ -980,6 +1460,22 @@
           "class": "mtl1-868-bridge",
           "role": "mtl1_868_bridge_repeater",
           "version": {
+            "v1.19 · BL+TS": {
+              "archive": "mtl_1_repeater_bridge_espnow-v1.19-bl-ts.zip",
+              "notes": "Мост ESPNow. Blacklist каналов и префиксов (#2343), синхронизация времени. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18 · BL+PS+TS": {
               "archive": "mtl_1_repeater_bridge_espnow-v1.18-bl-ps-ts.zip",
               "notes": "Мост ESPNow. Blacklist каналов и префиксов (#2343), энергосбережение, синхронизация времени. Собрано из MeshCore 1.18.",
@@ -1002,9 +1498,25 @@
           "class": "mtl1-868-bridge",
           "role": "mtl1_868_bridge_observer",
           "version": {
+            "v1.19": {
+              "archive": "mtl_1_repeater_bridge_espnow_mqtt-v1.19.zip",
+              "notes": "Мост ESPNow, Репитер-наблюдатель с веб-панелью и сбором статистики в CoreScope СПб. Собрано из MeshCore 1.19 (форк EastMesh/MeshCoreTel).",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18": {
               "archive": "mtl_1_repeater_bridge_espnow_mqtt-v1.18.zip",
-              "notes": "Мост ESPNow, Репитер-наблюдатель с веб-панелью и сбором статистики в CoreScope СПб. Собрано из MeshCore 1.18 (форк MeshCoreTel).",
+              "notes": "Мост ESPNow, Репитер-наблюдатель с веб-панелью и сбором статистики в CoreScope СПб. Собрано из MeshCore 1.18 (форк EastMesh/MeshCoreTel).",
               "files": [
                 {
                   "type": "flash-wipe",
@@ -1024,6 +1536,22 @@
           "class": "mtl1-433-bridge",
           "role": "mtl1_433_bridge_repeater",
           "version": {
+            "v1.19 · BL+TS": {
+              "archive": "mtl_1_sx1268_repeater_bridge_espnow-v1.19-bl-ts.zip",
+              "notes": "Мост ESPNow. Blacklist каналов и префиксов (#2343), синхронизация времени. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18 · BL+PS+TS": {
               "archive": "mtl_1_sx1268_repeater_bridge_espnow-v1.18-bl-ps-ts.zip",
               "notes": "Мост ESPNow. Blacklist каналов и префиксов (#2343), энергосбережение, синхронизация времени. Собрано из MeshCore 1.18.",
@@ -1046,9 +1574,25 @@
           "class": "mtl1-433-bridge",
           "role": "mtl1_433_bridge_observer",
           "version": {
+            "v1.19": {
+              "archive": "mtl_1_sx1268_repeater_bridge_espnow_mqtt-v1.19.zip",
+              "notes": "Мост ESPNow, Репитер-наблюдатель с веб-панелью и сбором статистики в CoreScope СПб. Собрано из MeshCore 1.19 (форк EastMesh/MeshCoreTel).",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18": {
               "archive": "mtl_1_sx1268_repeater_bridge_espnow_mqtt-v1.18.zip",
-              "notes": "Мост ESPNow, Репитер-наблюдатель с веб-панелью и сбором статистики в CoreScope СПб. Собрано из MeshCore 1.18 (форк MeshCoreTel).",
+              "notes": "Мост ESPNow, Репитер-наблюдатель с веб-панелью и сбором статистики в CoreScope СПб. Собрано из MeshCore 1.18 (форк EastMesh/MeshCoreTel).",
               "files": [
                 {
                   "type": "flash-wipe",
@@ -1078,9 +1622,9 @@
           "class": "mtl2sh1106-868",
           "role": "mtl2sh1106_868_companion",
           "version": {
-            "v1.18 · PS": {
-              "archive": "mtl_2_sx1262_sh1106_companion_radio_ble-v1.18-ps.zip",
-              "notes": "Bluetooth-компаньон с энергосбережением (powersave), поддержка кириллицы на экране. Собрано из MeshCore 1.18.",
+            "v1.19": {
+              "archive": "mtl_2_sx1262_sh1106_companion_radio_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон, поддержка кириллицы на экране. Собрано из MeshCore 1.19.",
               "files": [
                 {
                   "type": "flash",
@@ -1093,15 +1637,9 @@
                   "title": "UF2 для ручного DFU"
                 }
               ]
-            }
-          }
-        },
-        {
-          "class": "mtl2ssd1306-868",
-          "role": "mtl2ssd1306_868_companion",
-          "version": {
+            },
             "v1.18 · PS": {
-              "archive": "mtl_2_sx1262_ssd1306_companion_radio_ble-v1.18-ps.zip",
+              "archive": "mtl_2_sx1262_sh1106_companion_radio_ble-v1.18-ps.zip",
               "notes": "Bluetooth-компаньон с энергосбережением (powersave), поддержка кириллицы на экране. Собрано из MeshCore 1.18.",
               "files": [
                 {
@@ -1122,6 +1660,22 @@
           "class": "mtl2sh1106-868",
           "role": "mtl2sh1106_868_repeater",
           "version": {
+            "v1.19 · BL+TS": {
+              "archive": "mtl_2_sx1262_sh1106_repeater-v1.19-bl-ts.zip",
+              "notes": "Blacklist каналов и префиксов (#2343), синхронизация времени. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash",
+                  "match": "\\.zip$",
+                  "title": "OTA-пакет для DFU"
+                },
+                {
+                  "type": "download",
+                  "match": "\\.uf2$",
+                  "title": "UF2 для ручного DFU"
+                }
+              ]
+            },
             "v1.18 · BL+PS+TS": {
               "archive": "mtl_2_sx1262_sh1106_repeater-v1.18-bl-ps-ts.zip",
               "notes": "Blacklist каналов и префиксов (#2343), энергосбережение, синхронизация времени. Собрано из MeshCore 1.18.",
@@ -1142,8 +1696,62 @@
         },
         {
           "class": "mtl2ssd1306-868",
+          "role": "mtl2ssd1306_868_companion",
+          "version": {
+            "v1.19": {
+              "archive": "mtl_2_sx1262_ssd1306_companion_radio_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон, поддержка кириллицы на экране. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash",
+                  "match": "\\.zip$",
+                  "title": "OTA-пакет для DFU"
+                },
+                {
+                  "type": "download",
+                  "match": "\\.uf2$",
+                  "title": "UF2 для ручного DFU"
+                }
+              ]
+            },
+            "v1.18 · PS": {
+              "archive": "mtl_2_sx1262_ssd1306_companion_radio_ble-v1.18-ps.zip",
+              "notes": "Bluetooth-компаньон с энергосбережением (powersave), поддержка кириллицы на экране. Собрано из MeshCore 1.18.",
+              "files": [
+                {
+                  "type": "flash",
+                  "match": "\\.zip$",
+                  "title": "OTA-пакет для DFU"
+                },
+                {
+                  "type": "download",
+                  "match": "\\.uf2$",
+                  "title": "UF2 для ручного DFU"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "class": "mtl2ssd1306-868",
           "role": "mtl2ssd1306_868_repeater",
           "version": {
+            "v1.19 · BL+TS": {
+              "archive": "mtl_2_sx1262_ssd1306_repeater-v1.19-bl-ts.zip",
+              "notes": "Blacklist каналов и префиксов (#2343), синхронизация времени. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash",
+                  "match": "\\.zip$",
+                  "title": "OTA-пакет для DFU"
+                },
+                {
+                  "type": "download",
+                  "match": "\\.uf2$",
+                  "title": "UF2 для ручного DFU"
+                }
+              ]
+            },
             "v1.18 · BL+PS+TS": {
               "archive": "mtl_2_sx1262_ssd1306_repeater-v1.18-bl-ps-ts.zip",
               "notes": "Blacklist каналов и префиксов (#2343), энергосбережение, синхронизация времени. Собрано из MeshCore 1.18.",
@@ -1166,9 +1774,9 @@
           "class": "mtl2sh1106-433",
           "role": "mtl2sh1106_433_companion",
           "version": {
-            "v1.18 · PS": {
-              "archive": "mtl_2_sx1268_sh1106_companion_radio_ble-v1.18-ps.zip",
-              "notes": "Bluetooth-компаньон с энергосбережением (powersave), поддержка кириллицы на экране. Собрано из MeshCore 1.18.",
+            "v1.19": {
+              "archive": "mtl_2_sx1268_sh1106_companion_radio_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон, поддержка кириллицы на экране. Собрано из MeshCore 1.19.",
               "files": [
                 {
                   "type": "flash",
@@ -1181,15 +1789,9 @@
                   "title": "UF2 для ручного DFU"
                 }
               ]
-            }
-          }
-        },
-        {
-          "class": "mtl2ssd1306-433",
-          "role": "mtl2ssd1306_433_companion",
-          "version": {
+            },
             "v1.18 · PS": {
-              "archive": "mtl_2_sx1268_ssd1306_companion_radio_ble-v1.18-ps.zip",
+              "archive": "mtl_2_sx1268_sh1106_companion_radio_ble-v1.18-ps.zip",
               "notes": "Bluetooth-компаньон с энергосбережением (powersave), поддержка кириллицы на экране. Собрано из MeshCore 1.18.",
               "files": [
                 {
@@ -1210,6 +1812,22 @@
           "class": "mtl2sh1106-433",
           "role": "mtl2sh1106_433_repeater",
           "version": {
+            "v1.19 · BL+TS": {
+              "archive": "mtl_2_sx1268_sh1106_repeater-v1.19-bl-ts.zip",
+              "notes": "Blacklist каналов и префиксов (#2343), синхронизация времени. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash",
+                  "match": "\\.zip$",
+                  "title": "OTA-пакет для DFU"
+                },
+                {
+                  "type": "download",
+                  "match": "\\.uf2$",
+                  "title": "UF2 для ручного DFU"
+                }
+              ]
+            },
             "v1.18 · BL+PS+TS": {
               "archive": "mtl_2_sx1268_sh1106_repeater-v1.18-bl-ps-ts.zip",
               "notes": "Blacklist каналов и префиксов (#2343), энергосбережение, синхронизация времени. Собрано из MeshCore 1.18.",
@@ -1230,8 +1848,62 @@
         },
         {
           "class": "mtl2ssd1306-433",
+          "role": "mtl2ssd1306_433_companion",
+          "version": {
+            "v1.19": {
+              "archive": "mtl_2_sx1268_ssd1306_companion_radio_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон, поддержка кириллицы на экране. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash",
+                  "match": "\\.zip$",
+                  "title": "OTA-пакет для DFU"
+                },
+                {
+                  "type": "download",
+                  "match": "\\.uf2$",
+                  "title": "UF2 для ручного DFU"
+                }
+              ]
+            },
+            "v1.18 · PS": {
+              "archive": "mtl_2_sx1268_ssd1306_companion_radio_ble-v1.18-ps.zip",
+              "notes": "Bluetooth-компаньон с энергосбережением (powersave), поддержка кириллицы на экране. Собрано из MeshCore 1.18.",
+              "files": [
+                {
+                  "type": "flash",
+                  "match": "\\.zip$",
+                  "title": "OTA-пакет для DFU"
+                },
+                {
+                  "type": "download",
+                  "match": "\\.uf2$",
+                  "title": "UF2 для ручного DFU"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "class": "mtl2ssd1306-433",
           "role": "mtl2ssd1306_433_repeater",
           "version": {
+            "v1.19 · BL+TS": {
+              "archive": "mtl_2_sx1268_ssd1306_repeater-v1.19-bl-ts.zip",
+              "notes": "Blacklist каналов и префиксов (#2343), синхронизация времени. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash",
+                  "match": "\\.zip$",
+                  "title": "OTA-пакет для DFU"
+                },
+                {
+                  "type": "download",
+                  "match": "\\.uf2$",
+                  "title": "UF2 для ручного DFU"
+                }
+              ]
+            },
             "v1.18 · BL+PS+TS": {
               "archive": "mtl_2_sx1268_ssd1306_repeater-v1.18-bl-ps-ts.zip",
               "notes": "Blacklist каналов и префиксов (#2343), энергосбережение, синхронизация времени. Собрано из MeshCore 1.18.",
@@ -1264,6 +1936,22 @@
           "class": "spb",
           "role": "companionBle",
           "version": {
+            "v1.19": {
+              "archive": "thinknode_m1_companion_radio_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон, поддержка кириллицы на экране. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash",
+                  "match": "\\.zip$",
+                  "title": "OTA-пакет для DFU"
+                },
+                {
+                  "type": "download",
+                  "match": "\\.uf2$",
+                  "title": "UF2 для ручного DFU"
+                }
+              ]
+            },
             "v1.18 · PS": {
               "archive": "thinknode_m1_companion_radio_ble-v1.18-ps.zip",
               "notes": "Bluetooth-компаньон с энергосбережением (powersave), поддержка кириллицы на экране. Собрано из MeshCore 1.18.",
@@ -1296,6 +1984,22 @@
           "class": "spb",
           "role": "companionBle",
           "version": {
+            "v1.19": {
+              "archive": "thinknode_m5_companion_radio_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон, поддержка кириллицы на экране. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18 · PS": {
               "archive": "thinknode_m5_companion_radio_ble-v1.18-ps.zip",
               "notes": "Bluetooth-компаньон с энергосбережением (powersave), поддержка кириллицы на экране. Собрано из MeshCore 1.18.",
@@ -1328,6 +2032,22 @@
           "class": "spb",
           "role": "companionBle",
           "version": {
+            "v1.19": {
+              "archive": "gat562_mesh_tracker_pro_companion_radio_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон, поддержка кириллицы на экране. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash",
+                  "match": "\\.zip$",
+                  "title": "OTA-пакет для DFU"
+                },
+                {
+                  "type": "download",
+                  "match": "\\.uf2$",
+                  "title": "UF2 для ручного DFU"
+                }
+              ]
+            },
             "v1.18 · PS": {
               "archive": "gat562_mesh_tracker_pro_companion_radio_ble-v1.18-ps.zip",
               "notes": "Bluetooth-компаньон с энергосбережением (powersave), поддержка кириллицы на экране. Собрано из MeshCore 1.18.",
@@ -1360,6 +2080,22 @@
           "class": "spb",
           "role": "companionBle",
           "version": {
+            "v1.19": {
+              "archive": "mesh_pocket_companion_radio_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон, поддержка кириллицы на экране. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash",
+                  "match": "\\.zip$",
+                  "title": "OTA-пакет для DFU"
+                },
+                {
+                  "type": "download",
+                  "match": "\\.uf2$",
+                  "title": "UF2 для ручного DFU"
+                }
+              ]
+            },
             "v1.18 · PS": {
               "archive": "mesh_pocket_companion_radio_ble-v1.18-ps.zip",
               "notes": "Bluetooth-компаньон с энергосбережением (powersave), поддержка кириллицы на экране. Собрано из MeshCore 1.18.",
@@ -1392,6 +2128,22 @@
           "class": "spb",
           "role": "companionBle",
           "version": {
+            "v1.19": {
+              "archive": "heltec_wireless_paper_companion_radio_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон, поддержка кириллицы на экране. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18 · PS": {
               "archive": "heltec_wireless_paper_companion_radio_ble-v1.18-ps.zip",
               "notes": "Bluetooth-компаньон с энергосбережением (powersave), поддержка кириллицы на экране. Собрано из MeshCore 1.18.",
@@ -1424,6 +2176,22 @@
           "class": "spb",
           "role": "companionBle",
           "version": {
+            "v1.19": {
+              "archive": "lilygo_tbeam_1w_companion_radio_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон, поддержка кириллицы на экране. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18 · PS": {
               "archive": "lilygo_tbeam_1w_companion_radio_ble-v1.18-ps.zip",
               "notes": "Bluetooth-компаньон с энергосбережением (powersave), поддержка кириллицы на экране. Собрано из MeshCore 1.18.",
@@ -1446,6 +2214,22 @@
           "class": "spb",
           "role": "repeater",
           "version": {
+            "v1.19 · BL+TS": {
+              "archive": "lilygo_tbeam_1w_repeater-v1.19-bl-ts.zip",
+              "notes": "Blacklist каналов и префиксов (#2343), синхронизация времени. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            },
             "v1.18 · BL+PS+TS": {
               "archive": "lilygo_tbeam_1w_repeater-v1.18-bl-ps-ts.zip",
               "notes": "Blacklist каналов и префиксов (#2343), энергосбережение, синхронизация времени. Собрано из MeshCore 1.18.",
@@ -1478,6 +2262,22 @@
           "class": "spb",
           "role": "companionBle",
           "version": {
+            "v1.19": {
+              "archive": "lilygo_t-echo_companion_radio_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон, поддержка кириллицы на экране. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash",
+                  "match": "\\.zip$",
+                  "title": "OTA-пакет для DFU"
+                },
+                {
+                  "type": "download",
+                  "match": "\\.uf2$",
+                  "title": "UF2 для ручного DFU"
+                }
+              ]
+            },
             "v1.18 · PS": {
               "archive": "lilygo_t-echo_companion_radio_ble-v1.18-ps.zip",
               "notes": "Bluetooth-компаньон с энергосбережением (powersave), поддержка кириллицы на экране. Собрано из MeshCore 1.18.",
@@ -1510,6 +2310,22 @@
           "class": "spb",
           "role": "companionBle",
           "version": {
+            "v1.19": {
+              "archive": "lilygo_t-echo-lite_companion_radio_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон, поддержка кириллицы на экране. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash",
+                  "match": "\\.zip$",
+                  "title": "OTA-пакет для DFU"
+                },
+                {
+                  "type": "download",
+                  "match": "\\.uf2$",
+                  "title": "UF2 для ручного DFU"
+                }
+              ]
+            },
             "v1.18 · PS": {
               "archive": "lilygo_t-echo-lite_companion_radio_ble-v1.18-ps.zip",
               "notes": "Bluetooth-компаньон с энергосбережением (powersave), поддержка кириллицы на экране. Собрано из MeshCore 1.18.",
@@ -1542,6 +2358,22 @@
           "class": "spb",
           "role": "companionBle",
           "version": {
+            "v1.19": {
+              "archive": "rak_4631_companion_radio_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон, поддержка кириллицы на экране. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash",
+                  "match": "\\.zip$",
+                  "title": "OTA-пакет для DFU"
+                },
+                {
+                  "type": "download",
+                  "match": "\\.uf2$",
+                  "title": "UF2 для ручного DFU"
+                }
+              ]
+            },
             "v1.18 · PS": {
               "archive": "rak_4631_companion_radio_ble-v1.18-ps.zip",
               "notes": "Bluetooth-компаньон с энергосбережением (powersave), поддержка кириллицы на экране. Собрано из MeshCore 1.18.",
@@ -1574,6 +2406,22 @@
           "class": "spb",
           "role": "companionBle",
           "version": {
+            "v1.19": {
+              "archive": "rak_wismesh_tag_companion_radio_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash",
+                  "match": "\\.zip$",
+                  "title": "OTA-пакет для DFU"
+                },
+                {
+                  "type": "download",
+                  "match": "\\.uf2$",
+                  "title": "UF2 для ручного DFU"
+                }
+              ]
+            },
             "v1.18 · PS": {
               "archive": "rak_wismesh_tag_companion_radio_ble-v1.18-ps.zip",
               "notes": "Bluetooth-компаньон с энергосбережением (powersave). Собрано из MeshCore 1.18.",
@@ -1606,6 +2454,22 @@
           "class": "spb",
           "role": "companionBle",
           "version": {
+            "v1.19": {
+              "archive": "t1000e_companion_radio_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash",
+                  "match": "\\.zip$",
+                  "title": "OTA-пакет для DFU"
+                },
+                {
+                  "type": "download",
+                  "match": "\\.uf2$",
+                  "title": "UF2 для ручного DFU"
+                }
+              ]
+            },
             "v1.18 · PS": {
               "archive": "t1000e_companion_radio_ble-v1.18-ps.zip",
               "notes": "Bluetooth-компаньон с энергосбережением (powersave). Собрано из MeshCore 1.18.",
@@ -1638,6 +2502,22 @@
           "class": "spb",
           "role": "companionBle",
           "version": {
+            "v1.19": {
+              "archive": "wiotrackerl1_companion_radio_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон, поддержка кириллицы на экране. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash",
+                  "match": "\\.zip$",
+                  "title": "OTA-пакет для DFU"
+                },
+                {
+                  "type": "download",
+                  "match": "\\.uf2$",
+                  "title": "UF2 для ручного DFU"
+                }
+              ]
+            },
             "v1.18 · PS": {
               "archive": "wiotrackerl1_companion_radio_ble-v1.18-ps.zip",
               "notes": "Bluetooth-компаньон с энергосбережением (powersave), поддержка кириллицы на экране. Собрано из MeshCore 1.18.",
@@ -1670,6 +2550,22 @@
           "class": "spb",
           "role": "companionBle",
           "version": {
+            "v1.19": {
+              "archive": "xiao_nrf52_companion_radio_ble-v1.19.zip",
+              "notes": "Bluetooth-компаньон. Собрано из MeshCore 1.19.",
+              "files": [
+                {
+                  "type": "flash",
+                  "match": "\\.zip$",
+                  "title": "OTA-пакет для DFU"
+                },
+                {
+                  "type": "download",
+                  "match": "\\.uf2$",
+                  "title": "UF2 для ручного DFU"
+                }
+              ]
+            },
             "v1.18 · PS": {
               "archive": "xiao_nrf52_companion_radio_ble-v1.18-ps.zip",
               "notes": "Bluetooth-компаньон с энергосбережением (powersave). Собрано из MeshCore 1.18.",

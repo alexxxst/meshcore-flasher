@@ -129,22 +129,23 @@ device_order() {
   ' "$DEVICES_TSV"
 }
 
-# Строка таблицы версий по суффиксу.
+# Строка таблицы версий по суффиксу и виду роли. Вид нужен потому, что
+# у компаньона и наблюдателя может совпадать хвост имени (v1.19).
 version_row() {
-  awk -F'\t' -v s="$1" '
+  awk -F'\t' -v s="$1" -v k="$2" '
     /^[[:space:]]*#/ { next }
     NF < 5 { next }
-    $1 == s { print; exit }
+    $1 == s && $3 == k { print; exit }
   ' "$VERSIONS_TSV"
 }
 
-# Порядковый номер суффикса в таблице версий.
+# Порядковый номер версии в таблице (пара суффикс + вид роли).
 version_order() {
-  awk -F'\t' -v s="$1" '
+  awk -F'\t' -v s="$1" -v k="$2" '
     /^[[:space:]]*#/ { next }
     NF < 5 { next }
     { n++ }
-    $1 == s { print n; exit }
+    $1 == s && $3 == k { print n; exit }
   ' "$VERSIONS_TSV"
 }
 
@@ -239,20 +240,6 @@ for path in "$FW_DIR"/*.zip; do
   [ "$cprefix" = '-' ] && cprefix=''
   [ "$band" = '-' ] && band=''
 
-  vrow=$(version_row "$A_SUFFIX")
-  if [ -z "$vrow" ]; then
-    skipped=$((skipped + 1))
-    warn "версия '$A_SUFFIX' не описана в $(basename -- "$VERSIONS_TSV"): $name"
-    continue
-  fi
-
-  label=$(printf '%s\n' "$vrow" | cut -f2)
-  vkind=$(printf '%s\n' "$vrow" | cut -f3)
-  features=$(printf '%s\n' "$vrow" | cut -f4)
-  source=$(printf '%s\n' "$vrow" | cut -f5)
-  display_note=$(printf '%s\n' "$vrow" | cut -f6)
-  [ -n "$display_note" ] || display_note='-'
-
   # вид роли по имени файла
   if [ "$A_COMPANION" = 1 ]; then
     kind=companion
@@ -261,6 +248,19 @@ for path in "$FW_DIR"/*.zip; do
   else
     kind=repeater
   fi
+
+  vrow=$(version_row "$A_SUFFIX" "$kind")
+  if [ -z "$vrow" ]; then
+    skipped=$((skipped + 1))
+    warn "версия '$A_SUFFIX' ($kind) не описана в $(basename -- "$VERSIONS_TSV"): $name"
+    continue
+  fi
+
+  label=$(printf '%s\n' "$vrow" | cut -f2)
+  features=$(printf '%s\n' "$vrow" | cut -f4)
+  source=$(printf '%s\n' "$vrow" | cut -f5)
+  display_note=$(printf '%s\n' "$vrow" | cut -f6)
+  [ -n "$display_note" ] || display_note='-'
 
   # роль и класс
   if [ -n "$cprefix" ]; then
@@ -280,11 +280,6 @@ for path in "$FW_DIR"/*.zip; do
     cls=spb
   fi
 
-  # сверяем таблицу версий с именем файла
-  if [ "$kind" != "$vkind" ]; then
-    warn "в имени '$name' роль $kind, а версия '$A_SUFFIX' помечена как $vkind"
-  fi
-
   # кириллица на экране — только компаньонам с дисплеем
   if [ "$kind" = companion ] && [ "$display" != no ] && [ "$display_note" != '-' ]; then
     features="${features}, ${display_note}"
@@ -296,10 +291,11 @@ for path in "$FW_DIR"/*.zip; do
   fi
 
   devord=$(device_order "$dev_name")
-  verord=$(version_order "$A_SUFFIX")
+  verord=$(version_order "$A_SUFFIX" "$kind")
 
-  # ключ сортировки ролей: мосты после обычных, 868 перед 433,
-  # внутри блока компаньон, затем репитер, затем наблюдатель
+  # ключ сортировки: мосты после обычных, 868 перед 433, затем класс
+  # (у MTL-2 это диапазон × экран), внутри блока компаньон, репитер,
+  # наблюдатель. Дополнительные колонки 16-18 нужны только sort.
   bandord=0
   [ "$band" = '433' ] && bandord=1
   case "$kind" in
@@ -307,14 +303,14 @@ for path in "$FW_DIR"/*.zip; do
     repeater) kindord=1 ;;
     *) kindord=2 ;;
   esac
-  roleord=$(( A_BRIDGE * 6 + bandord * 3 + kindord ))
 
-  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
-    "$devord" "$roleord" "$verord" \
+  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
+    "$devord" "$bandord" "$verord" \
     "$(esc "$dev_name")" "$(esc "$maker")" "$(esc "$dtype")" "$(esc "$dfu")" \
     "$(esc "$icon")" "$(esc "$tooltip")" \
     "$role" "$cls" "$dtype" \
-    "$(esc "$label")" "$(esc "$name")" "$(esc "$notes")" >> "$WORK/rows"
+    "$(esc "$label")" "$(esc "$name")" "$(esc "$notes")" \
+    "$A_BRIDGE" "$bandord" "$kindord" >> "$WORK/rows"
 
   total=$((total + 1))
 done
@@ -329,7 +325,7 @@ fi
 
 # --- генерация JSON ----------------------------------------------------
 
-sort -t "$TAB" -k1,1n -k2,2n -k3,3n "$WORK/rows" > "$WORK/rows.sorted"
+LC_ALL=C sort -t "$TAB" -k1,1n -k16,16n -k17,17n -k11,11 -k18,18n -k3,3n "$WORK/rows" > "$WORK/rows.sorted"
 
 # в JSON обратный слэш удваивается: -merged\.bin$ -> -merged\\.bin$
 sed 's/\\/\\\\/g' "$FILESETS_TSV" > "$WORK/filesets.esc"

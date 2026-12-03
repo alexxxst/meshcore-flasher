@@ -209,27 +209,31 @@ def catalog_versions(manifest):
                 features, source = split_notes(version.get("notes", ""))
                 display_note = firmware.get("displayNote", "-")
                 record = (label, kind, features, source, display_note)
-                if suffix in variants and variants[suffix] != record:
+                # один и тот же хвост (v1.19) бывает у компаньона и наблюдателя
+                key = (suffix, kind)
+                if key in variants and variants[key] != record:
                     raise ValueError(
-                        f"{suffix}: conflicting metadata\n"
-                        f"  {variants[suffix]}\n  {record}"
+                        f"{suffix} ({kind}): conflicting metadata\n"
+                        f"  {variants[key]}\n  {record}"
                     )
-                if suffix not in variants:
-                    variants[suffix] = record
-                    order.append(suffix)
+                if key not in variants:
+                    variants[key] = record
+                    order.append(key)
 
     head = [
         "# Варианты версий прошивок.",
         "# Колонки (через табуляцию):",
-        '#   suffix   — хвост имени ZIP после "-" (v1.18-bl-ps-ts, v1.16_cad)',
+        "#   suffix   — хвост имени ZIP после \"-\" (v1.18-bl-ps-ts, v1.16_cad)",
+        "#              вместе с kind задаёт версию: у v1.19 общий хвост",
+        "#              у компаньона и наблюдателя",
         "#   label    — подпись в селекторе версий",
-        "#   kind     — repeater или observer",
+        "#   kind     — companion, repeater или observer",
         '#   features — что внутри; идёт в "notes" перед "Собрано из MeshCore …"',
         '#   source   — версия MeshCore для хвоста "Собрано из MeshCore <source>."',
         '#   display_note — добавка к features для компаньонов с экраном; иначе "-"',
         "# Порядок строк = порядок версий в селекторе.",
     ]
-    rows = ["\t".join((suffix, *variants[suffix])) for suffix in order]
+    rows = ["\t".join((key[0], *variants[key])) for key in order]
     return "\n".join(head + rows) + "\n"
 
 

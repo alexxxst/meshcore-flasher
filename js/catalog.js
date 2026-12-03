@@ -1,6 +1,6 @@
 // Device/firmware catalog loaded from the static config.json.
 
-import { fetchJson, escapeHtml } from './util.js?v=1e2493dc3c';
+import { fetchJson, escapeHtml } from './util.js?v=d79a999dc2';
 
 export const hasVersions = (firmware) => Object.values(firmware.version ?? {}).some((v) => v.files.length > 0);
 
@@ -26,9 +26,10 @@ export function renderNotice(config, device, firmware) {
   });
 }
 
-// Release notes are plain text in the SPb config; keep the GitHub PR linkification.
+// Release notes are plain text in the SPb config; do not linkify issue numbers.
+// «Собрано из MeshCore …» всегда идёт с новой строки.
 export function formatNotes(notes) {
   return escapeHtml(notes)
-    .replaceAll(/#(\d+)/g, '<a target="_blank" rel="noopener" href="https://github.com/meshcore-dev/MeshCore/pull/$1">#$1</a>')
+    .replaceAll(/\.\s+Собрано из MeshCore /g, '.<br>Собрано из MeshCore ')
     .replaceAll(/\r?\n/g, '<br>');
 }
