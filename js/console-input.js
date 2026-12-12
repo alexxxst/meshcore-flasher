@@ -1,6 +1,6 @@
 // Подсказки и дополнение команд консоли.
 // Чистые функции без DOM — их проверяет tests/console-input.test.mjs.
-import { commandReference } from './commands.js?v=d79a999dc2';
+import { commandReference } from './commands.js?v=cc6b83644d';
 
 const commandNames = Object.keys(commandReference);
 

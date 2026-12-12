@@ -1,13 +1,13 @@
-import { reactive, ref, shallowRef, nextTick, watch, computed } from '../lib/vue.min.js?v=d79a999dc2';
-import { SerialConsole } from '../lib/console.js?v=d79a999dc2';
-import { completeCommand, commandHint } from './console-input.js?v=d79a999dc2';
-import { hasVersions, roleValue, renderNotice, formatNotes } from './catalog.js?v=d79a999dc2';
-import { pickFirmwareFile, requiresObserverConfirmation, isMergedFilename, resolveArchiveUrl, esp32Address, bandOf, screenOf } from './firmware.js?v=d79a999dc2';
-import { Dfu, flashEsp32, flashNrf52, releaseFlasher } from './flash.js?v=d79a999dc2';
-import { CONSOLE_PATH, buildPath, parsePath, isSamePage, pathFromHash, hashForPath } from './router.js?v=d79a999dc2';
-import { serialAPI, serialSupported } from './serial.js?v=d79a999dc2';
-import { logoFile, siteTitle, siteSubtitle, wikiExperimentUrl, wikiCompanionFlashUrl, wikiRepeaterFlashUrl, wikiRepeaterSettingsUrl, wikiSettingsUrl, wikiObserverUrl, officialFlasherUrl, wikiNrf52Url, nrfEraseArchive, nrfEraseUf2, esp32CompanionWifiNote } from './site.js?v=d79a999dc2';
-import { loadArchiveEntry } from './zip-loader.js?v=d79a999dc2';
+import { reactive, ref, shallowRef, nextTick, watch, computed } from '../lib/vue.min.js?v=cc6b83644d';
+import { SerialConsole } from '../lib/console.js?v=cc6b83644d';
+import { completeCommand, commandHint } from './console-input.js?v=cc6b83644d';
+import { hasVersions, roleValue, renderNotice, formatNotes } from './catalog.js?v=cc6b83644d';
+import { pickFirmwareFile, requiresObserverConfirmation, isMergedFilename, resolveArchiveUrl, esp32Address, bandOf, screenOf, isDefaultBand } from './firmware.js?v=cc6b83644d';
+import { Dfu, flashEsp32, flashNrf52, releaseFlasher } from './flash.js?v=cc6b83644d';
+import { CONSOLE_PATH, buildPath, parsePath, isSamePage, pathFromHash, hashForPath } from './router.js?v=cc6b83644d';
+import { serialAPI, serialSupported } from './serial.js?v=cc6b83644d';
+import { logoFile, siteTitle, siteSubtitle, wikiExperimentUrl, wikiCompanionFlashUrl, wikiRepeaterFlashUrl, wikiRepeaterSettingsUrl, wikiSettingsUrl, wikiObserverUrl, officialFlasherUrl, wikiNrf52Url, nrfEraseArchive, nrfEraseUf2, esp32CompanionWifiNote } from './site.js?v=cc6b83644d';
+import { loadArchiveEntry } from './zip-loader.js?v=cc6b83644d';
 
 const WEB_SERIAL_UNSUPPORTED = 'Браузер не поддерживает Web Serial. Откройте сайт в Chrome или Edge на компьютере.';
 
@@ -140,9 +140,7 @@ export function createSetup(config) {
 
     const firmwareBandDefault = computed(() => {
       if (!firmwareBand.value) return false;
-      const cls = String(selected.firmware?.class ?? '');
-      const role = String(selected.firmware?.role ?? '');
-      return !/-\d{3}(?:-bridge)?$/.test(cls) && !/_\d{3}_/.test(role);
+      return isDefaultBand(selected.firmware);
     });
 
     const downloads = computed(() => {

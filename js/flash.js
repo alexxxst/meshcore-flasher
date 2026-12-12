@@ -1,7 +1,7 @@
 // Flashing backends: esptool.js for ESP32, adafruit-nrfutil style serial DFU for nRF52
-import { Dfu } from '../lib/dfu.js?v=d79a999dc2';
-import { ESPLoader, Transport, HardReset } from '../lib/esp32.js?v=d79a999dc2';
-import { blobToBinaryString, delay } from './util.js?v=d79a999dc2';
+import { Dfu } from '../lib/dfu.js?v=cc6b83644d';
+import { ESPLoader, Transport, HardReset } from '../lib/esp32.js?v=cc6b83644d';
+import { blobToBinaryString, delay } from './util.js?v=cc6b83644d';
 
 export async function downloadFirmware(url) {
   console.log(`downloading: ${url}`);

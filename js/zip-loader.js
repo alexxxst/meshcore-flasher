@@ -1,6 +1,6 @@
 // Downloads a firmware archive from the wiki and extracts one entry with zip.js.
-import { ZipReader, BlobReader, BlobWriter } from '../lib/zip.min.js?v=d79a999dc2';
-import { pickArchiveEntry } from './firmware.js?v=d79a999dc2';
+import { ZipReader, BlobReader, BlobWriter } from '../lib/zip.min.js?v=cc6b83644d';
+import { pickArchiveEntry } from './firmware.js?v=cc6b83644d';
 
 const archiveCache = new Map();
 const entryCache = new Map();

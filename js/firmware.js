@@ -42,11 +42,11 @@ export function resolveArchiveUrl(base, archive) {
 }
 
 // Band of a firmware entry: from the class suffix (mtl1-868, s3zero-433,
-// mtl1-433-bridge) or from the role (mtl1_433_repeater). No class/band
-// means the default 868 MHz.
+// mtl1-433-bridge, mtl1-868-bridge-rs232) or from the role
+// (mtl1_433_repeater). No class/band means the default 868 MHz.
 export function bandOf(firmware) {
   const cls = String(firmware?.class ?? '');
-  const fromClass = /-(\d{3})(?:-bridge)?$/.exec(cls);
+  const fromClass = /-(\d{3})(?:-bridge(?:-rs232)?)?$/.exec(cls);
   if (fromClass) return fromClass[1];
 
   const role = String(firmware?.role ?? '');
@@ -54,6 +54,14 @@ export function bandOf(firmware) {
   if (fromRole) return fromRole[1];
 
   return '868';
+}
+
+// True when the band chip should say "диапазон по умолчанию": the board has
+// no band variants in its class or role.
+export function isDefaultBand(firmware) {
+  const cls = String(firmware?.class ?? '');
+  const role = String(firmware?.role ?? '');
+  return !/-\d{3}(?:-bridge(?:-rs232)?)?$/.test(cls) && !/_\d{3}_/.test(role);
 }
 
 // Screen variant of a firmware entry: sh1106/ssd1306. Empty when the board

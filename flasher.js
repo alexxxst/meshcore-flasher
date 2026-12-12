@@ -1,7 +1,7 @@
-import './lib/beer.min.js?v=d79a999dc2';
-import { createApp } from './lib/vue.min.js?v=d79a999dc2';
-import { createSetup } from './js/app.js?v=d79a999dc2';
-import { loadCatalog } from './js/catalog.js?v=d79a999dc2';
+import './lib/beer.min.js?v=cc6b83644d';
+import { createApp } from './lib/vue.min.js?v=cc6b83644d';
+import { createSetup } from './js/app.js?v=cc6b83644d';
+import { loadCatalog } from './js/catalog.js?v=cc6b83644d';
 
 try {
   const config = await loadCatalog();

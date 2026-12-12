@@ -1,7 +1,7 @@
 // Hash-based URL scheme: #/[class-]<device>/<role>/<version>, plus #/console.
 // A class prefix (e.g. #/spb-heltec-v3/) limits the device's firmware list to that class.
-import { hasVersions } from './catalog.js?v=d79a999dc2';
-import { toSlug } from './util.js?v=d79a999dc2';
+import { hasVersions } from './catalog.js?v=cc6b83644d';
+import { toSlug } from './util.js?v=cc6b83644d';
 
 export const CONSOLE_PATH = '/console';
 
@@ -34,8 +34,11 @@ export function parsePath(config, path) {
   let [deviceSlug, roleSlug, versionSlug] = path.split('/').filter(Boolean);
   if (!deviceSlug) return selection;
 
+  // самый длинный подходящий класс: у bridge-rs232 и mtl1-868-bridge есть
+  // более короткие префиксы, которые тоже совпали бы
   const firmwareClass = Object.keys(config.firmwareClass ?? {})
-    .find((cls) => deviceSlug.startsWith(`${cls}-`));
+    .filter((cls) => deviceSlug.startsWith(`${cls}-`))
+    .sort((a, b) => b.length - a.length)[0];
   if (firmwareClass) {
     selection.firmwareClass = firmwareClass;
     deviceSlug = deviceSlug.slice(firmwareClass.length + 1);

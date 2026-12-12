@@ -10,6 +10,7 @@ import {
   esp32Address,
   bandOf,
   screenOf,
+  isDefaultBand,
 } from '../js/firmware.js';
 
 test('pickArchiveEntry returns the entry matching the pattern', () => {
@@ -93,8 +94,15 @@ test('bandOf takes the band from the class', () => {
   assert.equal(bandOf({ class: 'mtl1-868' }), '868');
   assert.equal(bandOf({ class: 'mtl1-433' }), '433');
   assert.equal(bandOf({ class: 'mtl1-433-bridge' }), '433');
+  assert.equal(bandOf({ class: 'mtl1-868-bridge-rs232' }), '868');
+  assert.equal(bandOf({ class: 'bridge-rs232' }), '868');
   assert.equal(bandOf({ class: 's3zero-868' }), '868');
   assert.equal(bandOf({ class: 's3zero-433' }), '433');
+});
+
+test('isDefaultBand is false for rs232 bridges with a band class', () => {
+  assert.equal(isDefaultBand({ class: 'mtl1-868-bridge-rs232', role: 'mtl1_868_bridge_rs232_repeater' }), false);
+  assert.equal(isDefaultBand({ class: 'bridge-rs232', role: 'bridgeRs232Repeater' }), true);
 });
 
 test('bandOf falls back to the role and defaults to 868', () => {
