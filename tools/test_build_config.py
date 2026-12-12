@@ -18,7 +18,7 @@ class BuildConfigTest(unittest.TestCase):
         self.assertEqual(len(self.config["device"]), 26)
         self.assertEqual(
             sum(len(device["firmware"]) for device in self.config["device"]),
-            56,
+            60,
         )
         self.assertEqual(
             sum(
@@ -26,7 +26,7 @@ class BuildConfigTest(unittest.TestCase):
                 for device in self.config["device"]
                 for firmware in device["firmware"]
             ),
-            112,
+            116,
         )
 
     def test_device_names_are_unique(self):
@@ -105,7 +105,7 @@ class BuildConfigTest(unittest.TestCase):
         heltec = by_name["Heltec v3"]
         self.assertEqual(
             [f["role"] for f in heltec["firmware"]],
-            ["companionBle", "repeater", "observer"],
+            ["companionBle", "repeater", "observer", "bridgeRepeater", "bridgeRs232Repeater"],
         )
         companion = heltec["firmware"][0]
         self.assertEqual(list(companion["version"]), ["v1.19", "v1.18 · PS"])
@@ -197,7 +197,8 @@ class BuildConfigTest(unittest.TestCase):
         self.assertEqual(
             mtl1_classes,
             ["mtl1-868", "mtl1-868", "mtl1-868", "mtl1-433", "mtl1-433", "mtl1-433",
-             "mtl1-868-bridge", "mtl1-868-bridge", "mtl1-433-bridge", "mtl1-433-bridge"],
+             "mtl1-868-bridge", "mtl1-868-bridge", "mtl1-868-bridge-rs232",
+             "mtl1-433-bridge", "mtl1-433-bridge"],
         )
         mtl2_classes = [f["class"] for f in by_name["MTL-2"]["firmware"]]
         self.assertEqual(
@@ -210,10 +211,41 @@ class BuildConfigTest(unittest.TestCase):
         by_name = {device["name"]: device for device in self.config["device"]}
         self.assertNotIn("Heltec v4 ESPNow Bridge", by_name)
         heltec = by_name["Heltec v4"]
-        self.assertEqual(len(heltec["firmware"]), 5)
+        self.assertEqual(len(heltec["firmware"]), 6)
         bridge_roles = [f["role"] for f in heltec["firmware"] if f["class"] == "bridge"]
         self.assertEqual(bridge_roles, ["bridgeRepeater", "bridgeObserver"])
         self.assertEqual(self.config["firmwareClass"]["bridge"]["title"], "Мосты ESPNow")
+
+    def test_rs232_bridges_are_a_separate_class(self):
+        by_name = {device["name"]: device for device in self.config["device"]}
+        self.assertEqual(self.config["firmwareClass"]["bridge-rs232"]["title"], "Мосты RS232")
+        v4 = by_name["Heltec v4"]
+        rs232 = [f for f in v4["firmware"] if f["class"] == "bridge-rs232"]
+        self.assertEqual([f["role"] for f in rs232], ["bridgeRs232Repeater"])
+        version = rs232[0]["version"]["v1.19 · BL+TS"]
+        self.assertEqual(version["archive"], "heltec_v4_repeater_bridge_rs232-v1.19-bl-ts.zip")
+        self.assertIn("Мост RS232, RX 15 / TX 16.", version["notes"])
+
+    def test_rs232_pins_differ_per_board_and_mtl_has_its_own_role(self):
+        by_name = {device["name"]: device for device in self.config["device"]}
+        v3 = [f for f in by_name["Heltec v3"]["firmware"] if f["class"] == "bridge-rs232"][0]
+        self.assertIn("RX 5 / TX 6.", v3["version"]["v1.19 · BL+TS"]["notes"])
+        mtl = [f for f in by_name["MTL-1"]["firmware"] if f["class"] == "mtl1-868-bridge-rs232"]
+        self.assertEqual([f["role"] for f in mtl], ["mtl1_868_bridge_rs232_repeater"])
+        self.assertEqual(
+            self.config["firmwareClass"]["mtl1-868-bridge-rs232"]["title"],
+            "MTL-1 · 868 МГц · Мосты RS232",
+        )
+
+    def test_heltec_v3_has_a_single_version_espnow_bridge(self):
+        v3 = next(d for d in self.config["device"] if d["name"] == "Heltec v3")
+        bridge = [f for f in v3["firmware"] if f["class"] == "bridge"]
+        self.assertEqual([f["role"] for f in bridge], ["bridgeRepeater"])
+        self.assertEqual(list(bridge[0]["version"]), ["v1.19 · BL+TS"])
+        self.assertEqual(
+            bridge[0]["version"]["v1.19 · BL+TS"]["archive"],
+            "heltec_v3_repeater_bridge_espnow-v1.19-bl-ts.zip",
+        )
 
     def test_firmware_class_is_renamed_to_recommended(self):
         self.assertEqual(

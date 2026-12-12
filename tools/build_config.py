@@ -26,8 +26,6 @@ VERSIONS_TSV = TOOLS / "catalog.versions.tsv"
 FILESETS_TSV = TOOLS / "catalog.filesets.tsv"
 COMMON_JSON = TOOLS / "catalog.common.json"
 
-BRIDGE_PREFIXES = ("Мост ESPNow. ", "Мост ESPNow, ")
-
 
 def build_config(manifest):
     roles = manifest["role"]
@@ -103,6 +101,8 @@ def archive_token(archive):
     stem = archive[: -len(".zip")]
     stem = re.sub(r"-v\d.*$", "", stem)
     suffixes = (
+        "_bridge_rs232_mqtt",
+        "_bridge_rs232",
         "_bridge_espnow_mqtt",
         "_bridge_espnow",
         "_companion_radio_ble",
@@ -121,7 +121,8 @@ def archive_token(archive):
                 stem = stem[: -len(suffix)]
                 changed = True
                 break
-    return stem
+    # локальная сборка пишет Heltec_v3/MTL_1, на wiki — нижний регистр
+    return stem.lower()
 
 
 def archive_suffix(archive):
@@ -132,10 +133,7 @@ def archive_suffix(archive):
 def split_notes(notes):
     """('Blacklist ...', '1.18') из «… Собрано из MeshCore 1.18.»."""
     text = notes.strip()
-    for prefix in BRIDGE_PREFIXES:
-        if text.startswith(prefix):
-            text = text[len(prefix) :]
-            break
+    text = re.sub(r"^Мост [\w-]+(?:, RX \d+ / TX \d+)?[.,]\s*", "", text)
     match = re.search(r"\.\s*Собрано из MeshCore (.+)\.$", text)
     if not match:
         raise ValueError(f"cannot parse notes: {notes!r}")
@@ -148,9 +146,11 @@ def catalog_devices(manifest):
     for device in manifest["devices"]:
         for firmware in device["firmware"]:
             cls = firmware.get("class", "spb")
-            band_match = re.match(r"^([a-z0-9]+)-(\d{3})(-bridge)?$", cls)
+            band_match = re.match(r"^([a-z0-9]+)-(\d{3})(-bridge(?:-rs232)?)?$", cls)
             prefix = band_match.group(1) if band_match else "-"
             band = band_match.group(2) if band_match else "-"
+            if "-bridge-rs232" in cls and not device.get("rs232Pins"):
+                raise ValueError(f"{token}: rs232 bridge without rs232Pins")
             for version in firmware["versions"].values():
                 token = archive_token(version["archive"])
                 key = (token, device["name"])
@@ -171,6 +171,7 @@ def catalog_devices(manifest):
                         device["icon"],
                         device["tooltip"],
                         "yes" if device.get("display", True) else "no",
+                        device.get("rs232Pins", "-"),
                     )
                 )
 
@@ -187,6 +188,7 @@ def catalog_devices(manifest):
         "#   icon          — иконка устройства",
         "#   tooltip       — HTML подсказки при наведении",
         '#   display       — yes или no (есть ли у платы экран)',
+        '#   rs232_pins    — пины RS232-моста (5/6, 15/16) или "-"',
         "# Порядок строк = порядок устройств в config.json.",
     ]
     return "\n".join(head + ["\t".join(row) for row in rows]) + "\n"

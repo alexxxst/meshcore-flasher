@@ -33,6 +33,12 @@
       "subTitle": "ESPNow",
       "tooltip": "Репитер-наблюдатель с ESPNow-мостом."
     },
+    "bridgeRs232Repeater": {
+      "icon": "cell_tower",
+      "title": "Репитер",
+      "subTitle": "RS232",
+      "tooltip": "Репитер с RS232-мостом. Настройка через конфигуратор или консоль."
+    },
     "mtl1_868_companion": {
       "icon": "smartphone",
       "title": "Компаньон",
@@ -59,6 +65,12 @@
       "title": "Наблюдатель",
       "tooltip": "Репитер-наблюдатель с ESPNow-мостом.",
       "subTitle": "ESPNow"
+    },
+    "mtl1_868_bridge_rs232_repeater": {
+      "icon": "cell_tower",
+      "title": "Репитер",
+      "tooltip": "Репитер с RS232-мостом. Настройка через конфигуратор или консоль.",
+      "subTitle": "RS232"
     },
     "mtl1_433_companion": {
       "icon": "smartphone",
@@ -147,6 +159,10 @@
       "title": "Мосты ESPNow",
       "tooltip": "Прошивки с ESPNow-мостом для этой платы."
     },
+    "bridge-rs232": {
+      "title": "Мосты RS232",
+      "tooltip": "Прошивки с RS232-мостом для этой платы."
+    },
     "mtl1-868": {
       "title": "MTL-1 · 868 МГц",
       "tooltip": "Рекомендуемые прошивки для MTL-1 на 868 МГц."
@@ -158,6 +174,10 @@
     "mtl1-868-bridge": {
       "title": "MTL-1 · 868 МГц · Мосты ESPNow",
       "tooltip": "ESPNow-мост для MTL-1 на 868 МГц."
+    },
+    "mtl1-868-bridge-rs232": {
+      "title": "MTL-1 · 868 МГц · Мосты RS232",
+      "tooltip": "RS232-мост для MTL-1 на 868 МГц."
     },
     "mtl1-433-bridge": {
       "title": "MTL-1 · 433 МГц · Мосты ESPNow",
