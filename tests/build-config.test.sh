@@ -53,6 +53,21 @@ else
   ok "--strict падает на незнакомом файле"
 fi
 
+# 5. имена с заглавными буквами (локальная сборка) разбираются так же
+mkdir -p "$TMP/case"
+: > "$TMP/case/Heltec_v3_repeater_bridge_rs232-v1.19-bl-ts.zip"
+: > "$TMP/case/MTL_1_repeater-v1.19-bl-ts.zip"
+if "$ROOT/tools/build-config.sh" "$TMP/case" --out "$TMP/case.json" --strict >/dev/null 2>"$TMP/case.err"; then
+  if grep -q 'bridgeRs232Repeater' "$TMP/case.json"; then
+    ok "заглавные буквы в имени архива разбираются"
+  else
+    no "нет роли bridgeRs232Repeater для Heltec_v3"
+  fi
+else
+  no "сборка из имён с заглавными буквами упала"
+  head -5 "$TMP/case.err"
+fi
+
 if [ "$fail" -eq 0 ]; then
   echo 'все проверки прошли'
 else

@@ -110,12 +110,13 @@ esc() {
   printf '%s' "$1" | sed -e 's/\r$//' -e 's/\\/\\\\/g' -e 's/"/\\"/g'
 }
 
-# Строка таблицы плат по токену.
+# Строка таблицы плат по токену (регистр не важен: сборка пишет Heltec_v3,
+# на wiki файл лежит как heltec_v3).
 device_row() {
   awk -F'\t' -v t="$1" '
     /^[[:space:]]*#/ { next }
-    NF < 10 { next }
-    $1 == t { print; exit }
+    NF < 11 { next }
+    tolower($1) == tolower(t) { print; exit }
   ' "$DEVICES_TSV"
 }
 
@@ -123,7 +124,7 @@ device_row() {
 device_order() {
   awk -F'\t' -v n="$1" '
     /^[[:space:]]*#/ { next }
-    NF < 10 { next }
+    NF < 11 { next }
     { if (!($2 in seen)) { seen[$2] = 1; idx++ } }
     $2 == n { print idx; exit }
   ' "$DEVICES_TSV"
@@ -170,9 +171,21 @@ parse_archive() {
   A_SUFFIX=${stem#"$head"-}
 
   A_BRIDGE=0
+  A_BRIDGE_RS232=0
   A_OBS=0
   A_COMPANION=0
   case "$head" in
+    *_bridge_rs232_mqtt)
+      A_BRIDGE=1
+      A_BRIDGE_RS232=1
+      A_OBS=1
+      head=${head%_bridge_rs232_mqtt}
+      ;;
+    *_bridge_rs232)
+      A_BRIDGE=1
+      A_BRIDGE_RS232=1
+      head=${head%_bridge_rs232}
+      ;;
     *_bridge_espnow_mqtt)
       A_BRIDGE=1
       A_OBS=1
@@ -236,6 +249,8 @@ for path in "$FW_DIR"/*.zip; do
   tooltip=$(printf '%s\n' "$row" | cut -f9)
   display=$(printf '%s\n' "$row" | cut -f10)
   [ -n "$display" ] || display=yes
+  rs232_pins=$(printf '%s\n' "$row" | cut -f11)
+  [ -n "$rs232_pins" ] || rs232_pins='-'
 
   [ "$cprefix" = '-' ] && cprefix=''
   [ "$band" = '-' ] && band=''
@@ -266,12 +281,19 @@ for path in "$FW_DIR"/*.zip; do
   if [ -n "$cprefix" ]; then
     role="${cprefix}_${band}"
     [ "$A_BRIDGE" = 1 ] && role="${role}_bridge"
+    [ "$A_BRIDGE_RS232" = 1 ] && role="${role}_rs232"
     role="${role}_${kind}"
     cls="${cprefix}-${band}"
     [ "$A_BRIDGE" = 1 ] && cls="${cls}-bridge"
+    [ "$A_BRIDGE_RS232" = 1 ] && cls="${cls}-rs232"
   elif [ "$A_BRIDGE" = 1 ]; then
-    if [ "$A_OBS" = 1 ]; then role=bridgeObserver; else role=bridgeRepeater; fi
-    cls=bridge
+    if [ "$A_BRIDGE_RS232" = 1 ]; then
+      if [ "$A_OBS" = 1 ]; then role=bridgeRs232Observer; else role=bridgeRs232Repeater; fi
+      cls=bridge-rs232
+    else
+      if [ "$A_OBS" = 1 ]; then role=bridgeObserver; else role=bridgeRepeater; fi
+      cls=bridge
+    fi
   elif [ "$A_COMPANION" = 1 ]; then
     role=companionBle
     cls=spb
@@ -286,7 +308,12 @@ for path in "$FW_DIR"/*.zip; do
   fi
 
   notes="${features}. Собрано из MeshCore ${source}."
-  if [ "$A_BRIDGE" = 1 ]; then
+  if [ "$A_BRIDGE_RS232" = 1 ]; then
+    if [ "$rs232_pins" = '-' ] || [ -z "$rs232_pins" ]; then
+      die "у платы '$A_TOKEN' нет rs232_pins в $(basename -- "$DEVICES_TSV"): $name"
+    fi
+    notes="Мост RS232, RX ${rs232_pins%%/*} / TX ${rs232_pins#*/}. ${notes}"
+  elif [ "$A_BRIDGE" = 1 ]; then
     if [ "$A_OBS" = 1 ]; then notes="Мост ESPNow, ${notes}"; else notes="Мост ESPNow. ${notes}"; fi
   fi
 
