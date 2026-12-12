@@ -18,7 +18,7 @@ class BuildConfigTest(unittest.TestCase):
         self.assertEqual(len(self.config["device"]), 26)
         self.assertEqual(
             sum(len(device["firmware"]) for device in self.config["device"]),
-            60,
+            61,
         )
         self.assertEqual(
             sum(
@@ -26,7 +26,7 @@ class BuildConfigTest(unittest.TestCase):
                 for device in self.config["device"]
                 for firmware in device["firmware"]
             ),
-            116,
+            117,
         )
 
     def test_device_names_are_unique(self):
@@ -198,7 +198,7 @@ class BuildConfigTest(unittest.TestCase):
             mtl1_classes,
             ["mtl1-868", "mtl1-868", "mtl1-868", "mtl1-433", "mtl1-433", "mtl1-433",
              "mtl1-868-bridge", "mtl1-868-bridge", "mtl1-868-bridge-rs232",
-             "mtl1-433-bridge", "mtl1-433-bridge"],
+             "mtl1-433-bridge", "mtl1-433-bridge", "mtl1-433-bridge-rs232"],
         )
         mtl2_classes = [f["class"] for f in by_name["MTL-2"]["firmware"]]
         self.assertEqual(
@@ -232,6 +232,11 @@ class BuildConfigTest(unittest.TestCase):
         self.assertIn("RX 5 / TX 6.", v3["version"]["v1.19 · BL+TS"]["notes"])
         mtl = [f for f in by_name["MTL-1"]["firmware"] if f["class"] == "mtl1-868-bridge-rs232"]
         self.assertEqual([f["role"] for f in mtl], ["mtl1_868_bridge_rs232_repeater"])
+        mtl433 = [f for f in by_name["MTL-1"]["firmware"] if f["class"] == "mtl1-433-bridge-rs232"]
+        self.assertEqual([f["role"] for f in mtl433], ["mtl1_433_bridge_rs232_repeater"])
+        v433 = mtl433[0]["version"]["v1.19 · BL+TS"]
+        self.assertEqual(v433["archive"], "mtl_1_sx1268_repeater_bridge_rs232-v1.19-bl-ts.zip")
+        self.assertIn("Мост RS232, RX 5 / TX 6.", v433["notes"])
         self.assertEqual(
             self.config["firmwareClass"]["mtl1-868-bridge-rs232"]["title"],
             "MTL-1 · 868 МГц · Мосты RS232",

@@ -74,6 +74,12 @@
       "tooltip": "Репитер с RS232-мостом. Настройка через конфигуратор или консоль.",
       "subTitle": "RS232"
     },
+    "mtl1_433_bridge_rs232_repeater": {
+      "icon": "cell_tower",
+      "title": "Репитер",
+      "tooltip": "Репитер с RS232-мостом. Настройка через конфигуратор или консоль.",
+      "subTitle": "RS232"
+    },
     "mtl1_433_companion": {
       "icon": "smartphone",
       "title": "Компаньон",
@@ -184,6 +190,10 @@
     "mtl1-433-bridge": {
       "title": "MTL-1 · 433 МГц · Мосты ESPNow",
       "tooltip": "ESPNow-мост для MTL-1 на 433 МГц."
+    },
+    "mtl1-433-bridge-rs232": {
+      "title": "MTL-1 · 433 МГц · Мосты RS232",
+      "tooltip": "RS232-мост для MTL-1 на 433 МГц."
     },
     "mtl2sh1106-868": {
       "title": "MTL-2 · 868 МГц · SH1106",
@@ -1701,6 +1711,28 @@
             "v1.18": {
               "archive": "mtl_1_sx1268_repeater_bridge_espnow_mqtt-v1.18.zip",
               "notes": "Мост ESPNow, Репитер-наблюдатель с веб-панелью и сбором статистики в CoreScope СПб. Собрано из MeshCore 1.18 (форк EastMesh/MeshCoreTel).",
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "match": "-merged\\.bin$",
+                  "title": "merged — с очисткой данных"
+                },
+                {
+                  "type": "flash-update",
+                  "match": "^(?!.*-merged\\.bin$).*\\.bin$",
+                  "title": "upgrade — обновление"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "class": "mtl1-433-bridge-rs232",
+          "role": "mtl1_433_bridge_rs232_repeater",
+          "version": {
+            "v1.19 · BL+TS": {
+              "archive": "mtl_1_sx1268_repeater_bridge_rs232-v1.19-bl-ts.zip",
+              "notes": "Мост RS232, RX 5 / TX 6. Blacklist каналов и префиксов (#2343), синхронизация времени. Собрано из MeshCore 1.19.",
               "files": [
                 {
                   "type": "flash-wipe",

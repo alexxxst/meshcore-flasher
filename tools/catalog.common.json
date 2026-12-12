@@ -72,6 +72,12 @@
       "tooltip": "Репитер с RS232-мостом. Настройка через конфигуратор или консоль.",
       "subTitle": "RS232"
     },
+    "mtl1_433_bridge_rs232_repeater": {
+      "icon": "cell_tower",
+      "title": "Репитер",
+      "tooltip": "Репитер с RS232-мостом. Настройка через конфигуратор или консоль.",
+      "subTitle": "RS232"
+    },
     "mtl1_433_companion": {
       "icon": "smartphone",
       "title": "Компаньон",
@@ -182,6 +188,10 @@
     "mtl1-433-bridge": {
       "title": "MTL-1 · 433 МГц · Мосты ESPNow",
       "tooltip": "ESPNow-мост для MTL-1 на 433 МГц."
+    },
+    "mtl1-433-bridge-rs232": {
+      "title": "MTL-1 · 433 МГц · Мосты RS232",
+      "tooltip": "RS232-мост для MTL-1 на 433 МГц."
     },
     "mtl2sh1106-868": {
       "title": "MTL-2 · 868 МГц · SH1106",
