@@ -225,6 +225,9 @@ skipped=0
 for path in "$FW_DIR"/*.zip; do
   [ -e "$path" ] || continue
   name=$(basename -- "$path")
+  # на wiki имена в нижнем регистре, а локальная сборка пишет Heltec_v3/MTL_1;
+  # в config.json всегда кладём wiki-имя, иначе ссылка отдаст 404
+  archive_name=$(printf '%s' "$name" | tr '[:upper:]' '[:lower:]')
 
   if ! parse_archive "$name"; then
     skipped=$((skipped + 1))
@@ -336,7 +339,7 @@ for path in "$FW_DIR"/*.zip; do
     "$(esc "$dev_name")" "$(esc "$maker")" "$(esc "$dtype")" "$(esc "$dfu")" \
     "$(esc "$icon")" "$(esc "$tooltip")" \
     "$role" "$cls" "$dtype" \
-    "$(esc "$label")" "$(esc "$name")" "$(esc "$notes")" \
+    "$(esc "$label")" "$(esc "$archive_name")" "$(esc "$notes")" \
     "$A_BRIDGE" "$bandord" "$kindord" >> "$WORK/rows"
 
   total=$((total + 1))

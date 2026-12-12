@@ -63,6 +63,16 @@ if "$ROOT/tools/build-config.sh" "$TMP/case" --out "$TMP/case.json" --strict >/d
   else
     no "нет роли bridgeRs232Repeater для Heltec_v3"
   fi
+  # на wiki имена в нижнем регистре: сборка из локальной папки не должна
+  # протаскивать Heltec_v3/MTL_1 в config.json — такие ссылки дают 404
+  if grep -q '"archive": "heltec_v3_repeater_bridge_rs232-v1.19-bl-ts.zip"' "$TMP/case.json" &&
+     grep -q '"archive": "mtl_1_repeater-v1.19-bl-ts.zip"' "$TMP/case.json" &&
+     ! grep -q '"archive": "[A-Z]' "$TMP/case.json"; then
+    ok "архивы записаны в нижнем регистре"
+  else
+    no "в config.json попали имена с заглавными буквами"
+    grep -o '"archive": "[^"]*"' "$TMP/case.json" | head -5
+  fi
 else
   no "сборка из имён с заглавными буквами упала"
   head -5 "$TMP/case.err"
