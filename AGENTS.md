@@ -29,6 +29,13 @@
   у MTL-1 — `mtl1-868-bridge` / `mtl1-433-bridge`. MTL-1/MTL-2 — одна
   плата с отдельными блоками 868/433; у MTL-2 ещё и варианты экрана
   SH1106/SSD1306 (`mtl2sh1106-868`, `mtl2ssd1306-868` и т. д.).
+  У Heltec v3 тоже есть ESPNow-мост — одна версия `v1.19 · BL+TS`.
+- Мосты RS232 — отдельный класс: `bridge-rs232` у Heltec v3/v4,
+  `mtl1-868-bridge-rs232` у MTL-1; роли `bridgeRs232Repeater` /
+  `mtl1_868_bridge_rs232_repeater` с подписью «RS232». Пины пишутся в
+  notes из колонки `rs232_pins` в `catalog.devices.tsv` (в манифесте —
+  `rs232Pins`): Heltec v3 и MTL-1 — RX 5 / TX 6, Heltec v4 —
+  RX 15 / TX 16. Версия одна — `v1.19 · BL+TS`.
 - Официальные companion-прошивки с flasher.meshcore.io пока **отложены**:
   официальный сайт не отдаёт CORS, нужен same-origin proxy или зеркало.
 - Сценарий: **устройство → роль → версия → прошивка**.
@@ -280,12 +287,14 @@ tests/
 | Seeed Studio Wio Tracker L1 Pro | nRF52 | ✓ | — | — |
 | Seeed Studio Xiao nRF52 WIO | nRF52 | ✓ | — | — |
 
-Итого: 26 устройств, 56 записей прошивок, **112 версий**: у каждой
+Итого: 26 устройств, 60 записей прошивок, **116 версий**: у обычной
 роли две — `v1.19` (компаньоны `v1.19`, репитеры `v1.19 · BL+TS`,
 наблюдатели `v1.19`) и `v1.18` (компаньоны `v1.18 · PS`, репитеры
 `v1.18 · BL+PS+TS`, наблюдатели `v1.18`). Новая версия идёт первой
 и выбирается по умолчанию; powersave упоминается только у `v1.18`.
 Наблюдатели собраны из форка `EastMesh/MeshCoreTel`.
+У мостов RS232 и у ESPNow-моста Heltec v3 на wiki есть только `v1.19`,
+поэтому у этих записей одна версия.
 
 У компаньонов с экраном в notes добавляется «поддержка кириллицы на
 экране». Признак экрана — колонка `display` в `catalog.devices.tsv`
@@ -295,17 +304,20 @@ RAK WisMesh Tag, SenseCAP T1000-E, Xiao nRF52 WIO — им фраза не
 (`display_note`) и в `displayNote` у companion-записей манифеста.
 
 У MTL-1/MTL-2 внутри устройства отдельные блоки:
-`mtl1-868`, `mtl1-433`, `mtl1-868-bridge`, `mtl1-433-bridge`;
+`mtl1-868`, `mtl1-433`, `mtl1-868-bridge`, `mtl1-433-bridge`,
+`mtl1-868-bridge-rs232`;
 у MTL-2 — `mtl2sh1106-868`, `mtl2ssd1306-868`, `mtl2sh1106-433`,
 `mtl2ssd1306-433` (диапазон × экран). У Heltec v4 мост остаётся классом
-`bridge` (`bridgeRepeater` / `bridgeObserver`). У Generic ESP32-S3 Zero
+`bridge` (`bridgeRepeater` / `bridgeObserver`), RS232 — классом
+`bridge-rs232`; у Heltec v3 оба класса: `bridge` и `bridge-rs232`.
+У Generic ESP32-S3 Zero
 два блока — `s3zero-868` (SX1262) и `s3zero-433` (SX1268), только
 репитеры.
 
 ## ZIP-архивы
 
-Полный список — в `tools/firmware-manifest.json`: **112 архивов**
-(56 новых `v1.19` и 56 прежних `v1.18`). Ниже — примеры имён.
+Полный список — в `tools/firmware-manifest.json`: **116 архивов**
+(60 новых `v1.19` и 56 прежних `v1.18`). Ниже — примеры имён.
 Компаньоны используют суффикс `-companion_radio_ble-v1.19` (у старых —
 `-v1.18-ps`), наблюдатели — `_mqtt-v1.19` (у старых — `_mqtt-v1.18`),
 репитеры — `-v1.19-bl-ts` (у старых — `-v1.18-bl-ps-ts`).
@@ -444,7 +456,8 @@ RAK WisMesh Tag, SenseCAP T1000-E, Xiao nRF52 WIO — им фраза не
   страницу. Длинное имя платы в крошках не переносится: декоративная
   стрелка после имени на ≤720 px скрыта.
 - Material Symbols Outlined — локально, без jsDelivr.
-- Классы прошивок: «Рекомендуемые прошивки» и «Мосты ESPNow».
+- Классы прошивок: «Рекомендуемые прошивки», «Мосты ESPNow» и
+  «Мосты RS232».
 - Bridge-роли: `bridgeRepeater` / `bridgeObserver`, bridgeObserver требует
   observer-чекбокс.
 - Футер — общий для всех экранов (лежит в `.flash-container`, не внутри
@@ -1017,3 +1030,22 @@ python3 -m unittest discover -s tools
   в ссылку на GitHub PR — номер остаётся обычным текстом.
   Тесты: node 32 pass, python 33 pass, bash 3/3, `check_config.py`
  112/112.
+- 2026-12-12: добавлены **мосты RS232** — `heltec_v3_repeater_bridge_rs232`,
+  `heltec_v4_repeater_bridge_rs232`, `mtl_1_repeater_bridge_rs232`
+  (все `v1.19-bl-ts`). Отдельный класс: `bridge-rs232` («Мосты RS232»)
+  у Heltec v3/v4 и `mtl1-868-bridge-rs232` у MTL-1; роли
+  `bridgeRs232Repeater` / `mtl1_868_bridge_rs232_repeater` с подписью
+  «RS232». Пины берутся из новой колонки `rs232_pins`
+  (`catalog.devices.tsv`, в манифесте `rs232Pins`) и попадают в notes:
+  «Мост RS232, RX 5 / TX 6» у Heltec v3 и MTL-1, «RX 15 / TX 16»
+  у Heltec v4. Заодно добавлен ESPNow-мост Heltec v3
+  (`heltec_v3_repeater_bridge_espnow-v1.19-bl-ts.zip`, одна версия —
+  на wiki нет `v1.18` и `_mqtt`). Итого **26 устройств, 60 записей
+  прошивок, 116 версий**. `build-config.sh` и `archive_token` теперь
+  сравнивают токен платы без учёта регистра: локальная сборка пишет
+  `Heltec_v3`/`MTL_1`, а на wiki файлы в нижнем регистре. В UI
+  `bandOf` и новый `isDefaultBand` понимают суффикс `-bridge-rs232`,
+  а `parsePath` выбирает самый длинный класс-префикс — раньше
+  hash-ссылки вида `#/mtl1-868-bridge-mtl-1/…` теряли устройство.
+  Тесты: node 37 pass, python 36 pass, bash 4/4, `check_config.py`
+  116/116.
